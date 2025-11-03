@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USDT Investment App</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #1a1a2e; color: white; font-family: Arial; padding: 20px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        .card { background: #16213e; padding: 20px; margin: 15px 0; border-radius: 10px; border: 2px solid #00b4d8; }
+        h1 { color: #00b4d8; text-align: center; margin-bottom: 10px; }
+        button { background: #00b4d8; color: white; padding: 15px; border: none; border-radius: 8px; margin: 10px 0; width: 100%; font-size: 16px; cursor: pointer; }
+        button:active { background: #0077b6; }
+        .address { background: #000; padding: 10px; border-radius: 5px; word-break: break-all; font-size: 12px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>💰 USDT Investment</h1>
+            <p style="text-align:center;">Invest & Earn Weekly Profits</p>
+        </div>
+
+        <div class="card">
+            <h3>💼 Your Wallet</h3>
+            <p>Balance: <strong>0 USDT</strong></p>
+            <p>Pending Profit: <strong>0 USDT</strong></p>
+        </div>
+
+        <div class="card">
+            <h3>📈 Investment Plans</h3>
+            <button onclick="selectPlan(500)">💰 500 USDT → 200 Weekly</button>
+            <button onclick="selectPlan(1000)">💰 1000 USDT → 500 Weekly</button>
+            <button onclick="selectPlan(2000)">💰 2000 USDT → 1200 Weekly</button>
+            <button onclick="selectPlan(5000)">💰 5000 USDT → 4000 Weekly</button>
+        </div>
+
+        <div class="card">
+            <h3>🔗 Deposit USDT</h3>
+            <div class="address">0x55b333f9fd04bd40e653de6e3878d24937e8c92e</div>
+            <p><small>Send via BEP20 network only</small></p>
+            <button onclick="copyAddress()">📋 Copy Address</button>
+        </div>
+
+        <div class="card">
+            <h3>🔄 Withdraw Profits</h3>
+            <button onclick="showWithdraw()">💳 Request Withdrawal</button>
+        </div>
+    </div>
+
+    <script>
+        function selectPlan(amount) {
+            alert('Selected: ' + amount + ' USDT investment\n\nSend USDT to the address above\nProfit: ' + getProfit(amount) + ' USDT weekly');
+        }
+
+        function getProfit(amount) {
+            var profits = {500:200, 1000:500, 2000:1200, 5000:4000};
+            return profits[amount];
+        }
+
+        function copyAddress() {
+            var address = "0x55b333f9fd04bd40e653de6e3878d24937e8c92e";
+            navigator.clipboard.writeText(address).then(function() {
+                alert('✅ Address copied!');
+            });
+        }
+
+        function showWithdraw() {
+            alert('📧 Contact admin for withdrawal:\nSend your:\n• Wallet address\n• Amount to withdraw');
+        }
+    </script>
+</body>
+</html>
